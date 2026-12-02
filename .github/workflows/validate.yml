@@ -142,4 +142,4 @@ jobs:
     needs: build-check
     permissions:
       contents: write
-    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-github.yml@79c136234b5d487bb99e0cd2050f38f6b3e06747
+    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-github.yml@b6b1f3922b06554dceac5fec7e7e5746b9bf7373 # v6.9.0
