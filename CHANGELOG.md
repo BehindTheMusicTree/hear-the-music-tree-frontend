@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### CI
 
+- `validate.yml` uses the event concurrency form (`validate-${{ github.sha }}`, no cancellation), as required for a workflow that calls `release-github` (BehindTheMusicTree/github-config#69).
 - `release-tag.yml` accepts a manual `release-commit` dispatch that replays the validation of a release push GitHub ran no workflow for; the `release-tag`, `release-github` and `org-conformance` workflows move to github-workflows v6.9.0 (BehindTheMusicTree/github-workflows#114).
 
 ## [0.5.3] - 2026-11-28
