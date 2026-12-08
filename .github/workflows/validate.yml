@@ -2,7 +2,6 @@ name: Validate
 
 on:
   push:
-    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
     branches:
       - main
       - develop
@@ -10,14 +9,16 @@ on:
     branches:
       - main
       - develop
+  # Called by release-on-tag.yml to gate a release tag on the same checks.
+  workflow_call:
 
 permissions:
   contents: read
 
-# One run per commit, never cancelled or replaced: the release-github job below must run for every pushed commit.
+# A newer PR run cancels the superseded one; a running push is never cancelled.
 concurrency:
-  group: validate-${{ github.sha }}
-  cancel-in-progress: false
+  group: validate-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   lint:
@@ -137,10 +138,3 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: jq -e 'all(.[]; .result == "success")' <<<"$NEEDS"
-
-  publish:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: build-check
-    permissions:
-      contents: write
-    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-github.yml@b6b1f3922b06554dceac5fec7e7e5746b9bf7373 # v6.9.0
