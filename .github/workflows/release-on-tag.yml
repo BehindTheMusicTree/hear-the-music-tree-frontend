@@ -1,0 +1,23 @@
+name: Release on tag
+
+on:
+  push:
+    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
+
+permissions:
+  contents: read
+
+# One run per pushed tag commit, never cancelled or replaced, so a later run cannot drop a release.
+concurrency:
+  group: release-on-tag-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+
+  publish:
+    needs: validate
+    permissions:
+      contents: write
+    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-github.yml@b6b1f3922b06554dceac5fec7e7e5746b9bf7373 # v6.9.0
