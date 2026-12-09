@@ -30,6 +30,7 @@ jobs:
   build:
     name: Build and push image
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
@@ -81,6 +82,7 @@ jobs:
     if: github.ref == 'refs/heads/develop'
     needs: [build]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: STAGING
     steps:
       - name: Trigger htmt-front deploy
@@ -103,6 +105,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: [build]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: PROD
     steps:
       - name: Trigger htmt-front deploy
